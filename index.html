@@ -1,0 +1,706 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Arus Listrik - Fase F</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Mengunci rasio layar ke 16:9 pada desktop untuk sensasi mockup presentasi/app */
+    @media (min-width: 1024px) {
+      .aspect-16-9 {
+        aspect-ratio: 16 / 9;
+        max-height: 90vh;
+      }
+    }
+    /* Custom Scrollbar untuk panel materi */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-2 sm:p-4 font-sans selection:bg-cyan-500 selection:text-slate-900">
+
+  <!-- Container Utama Mockup 16:9 -->
+  <div class="w-full max-w-7xl aspect-16-9 bg-slate-850 rounded-2xl border border-slate-700 shadow-2xl overflow-hidden flex flex-col lg:flex-row bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950">
+    
+    <!-- ================= SEPARUH KIRI: PANEL INTERAKTIF (50% Lebar) ================= -->
+    <div class="w-full lg:w-1/2 flex flex-col border-r border-slate-700 h-full overflow-hidden bg-slate-900/60 backdrop-blur-md">
+      
+      <!-- HEADER PANEL (Identitas & Penyusun) -->
+      <div class="p-4 border-b border-slate-700 bg-slate-950/80 flex flex-col justify-between">
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="px-2 py-0.5 bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 rounded-full text-xs font-semibold uppercase tracking-wider">Fase F - Kelas XII</span>
+            <h1 class="text-xl font-bold text-white tracking-tight mt-1 flex items-center gap-2">
+              <i class="fa-solid fa-bolt text-amber-400 animate-pulse"></i> Arus Listrik Bolak-Balik & Searah
+            </h1>
+          </div>
+          <!-- Badge Info -->
+          <div class="text-right hidden sm:block">
+            <p class="text-xs text-slate-400">Penyusun:</p>
+            <p class="text-sm font-semibold text-cyan-300">Siti Rachmah</p>
+            <p class="text-[10px] text-slate-500">SMAN 1 Mentaya Hilir Selatan</p>
+          </div>
+        </div>
+        
+        <!-- Menu Navigasi Tab -->
+        <div class="flex gap-2 mt-4 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+          <button id="btn-tujuan" onclick="switchTab('tujuan')" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-300 flex items-center justify-center gap-1.5 bg-cyan-600 text-white shadow-lg shadow-cyan-500/20">
+            <i class="fa-solid fa-bullseye"></i> Tujuan
+          </button>
+          <button id="btn-materi" onclick="switchTab('materi')" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-300 flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800">
+            <i class="fa-solid fa-book-open"></i> Materi
+          </button>
+          <button id="btn-evaluasi" onclick="switchTab('evaluasi')" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-300 flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800">
+            <i class="fa-solid fa-graduation-cap"></i> Evaluasi
+          </button>
+        </div>
+      </div>
+
+      <!-- KONTEN TAB (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-5 custom-scrollbar bg-slate-900/40">
+        
+        <!-- Tab 1: Tujuan Pembelajaran -->
+        <div id="tab-tujuan" class="space-y-4 tab-content">
+          <div class="bg-gradient-to-r from-cyan-950/40 to-blue-950/40 border border-cyan-500/20 p-4 rounded-xl">
+            <h3 class="text-cyan-400 font-bold text-base mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-bullseye text-cyan-500"></i> Tujuan Pembelajaran (Capaian Fase F)
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-3">
+              Setelah mempelajari modul interaktif arus listrik ini dan menganalisis fenomena fisika di sekitarnya, peserta didik diharapkan mampu:
+            </p>
+            <ul class="space-y-2.5 text-slate-300 text-xs">
+              <li class="flex items-start gap-2.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-400 text-[10px] font-bold border border-cyan-500/30">1</span>
+                <span>Menganalisis prinsip kerja, besaran-besaran fisis, dan formulasi hukum pada rangkaian arus searah (DC) maupun bolak-balik (AC).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-400 text-[10px] font-bold border border-cyan-500/30">2</span>
+                <span>Membedakan karakteristik rangkaian hambatan seri dan paralel serta mengukur kuat arus listrik dan beda potensial.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-400 text-[10px] font-bold border border-cyan-500/30">3</span>
+                <span>Menghitung daya dan energi listrik serta mengidentifikasi penerapannya secara hemat dan aman dalam kehidupan sehari-hari.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Petunjuk Belajar -->
+          <div class="bg-slate-800/50 border border-slate-700/60 p-4 rounded-xl">
+            <h4 class="text-white font-semibold text-sm mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-amber-400"></i> Petunjuk Penggunaan Media:
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+              <div class="p-2.5 bg-slate-900/50 rounded-lg border border-slate-800">
+                <p class="font-semibold text-cyan-400 mb-1">💡 Langkah 1</p>
+                Bacalah <span class="text-white font-medium">Uraian Materi</span> secara saksama dengan berpindah ke Tab Materi.
+              </div>
+              <div class="p-2.5 bg-slate-900/50 rounded-lg border border-slate-800">
+                <p class="font-semibold text-cyan-400 mb-1">🌋 Langkah 2</p>
+                Gunakan panel simulasi interaktif di sebelah kanan untuk memperdalam konsep visualisasi 3D/AR.
+              </div>
+              <div class="p-2.5 bg-slate-900/50 rounded-lg border border-slate-800">
+                <p class="font-semibold text-cyan-400 mb-1">📝 Langkah 3</p>
+                Uji pemahaman Anda dengan mengerjakan <span class="text-white font-medium">10 Soal Evaluasi</span> pilihan ganda yang tersedia.
+              </div>
+              <div class="p-2.5 bg-slate-900/50 rounded-lg border border-slate-800">
+                <p class="font-semibold text-cyan-400 mb-1">🏆 Langkah 4</p>
+                Lihat perolehan nilai akhir Anda langsung setelah menyelesaikan seluruh pertanyaan.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Uraian Materi -->
+        <div id="tab-materi" class="space-y-4 tab-content hidden">
+          <!-- Accordion 1: Pengantar Arus Listrik -->
+          <div class="bg-slate-800/40 rounded-xl border border-slate-700 overflow-hidden">
+            <button onclick="toggleAccordion('materi1')" class="w-full p-4 flex justify-between items-center bg-slate-850 hover:bg-slate-800 text-left transition-colors">
+              <span class="font-semibold text-sm text-cyan-300 flex items-center gap-2">
+                <i class="fa-solid fa-circle-nodes text-cyan-500"></i> 1. Arus Listrik & Beda Potensial
+              </span>
+              <i id="icon-materi1" class="fa-solid fa-chevron-up text-xs text-slate-400 transition-transform"></i>
+            </button>
+            <div id="content-materi1" class="p-4 border-t border-slate-700 bg-slate-900/50 text-xs text-slate-300 space-y-2 leading-relaxed">
+              <p>
+                <strong>Arus listrik ($I$)</strong> didefinisikan sebagai jumlah muatan listrik ($Q$) yang mengalir melalui penampang suatu penghantar dalam tiap satuan waktu ($t$). Secara matematis dirumuskan sebagai:
+              </p>
+              <div class="bg-slate-950 p-2 rounded text-center my-2 font-mono text-cyan-400 text-sm">
+                I = Q / t
+              </div>
+              <p>
+                Arus mengalir dari potensial tinggi (kutub positif) ke potensial rendah (kutub negatif). Aliran ini berlawanan arah dengan arah aliran elektron yang mengalir dari potensial rendah ke potensial tinggi.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion 2: Hukum Ohm -->
+          <div class="bg-slate-800/40 rounded-xl border border-slate-700 overflow-hidden">
+            <button onclick="toggleAccordion('materi2')" class="w-full p-4 flex justify-between items-center bg-slate-850 hover:bg-slate-800 text-left transition-colors">
+              <span class="font-semibold text-sm text-cyan-300 flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-cyan-500"></i> 2. Hukum Ohm & Hambatan Listrik
+              </span>
+              <i id="icon-materi2" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+            </button>
+            <div id="content-materi2" class="p-4 border-t border-slate-700 bg-slate-900/50 text-xs text-slate-300 space-y-2 leading-relaxed hidden">
+              <p>
+                <strong>Hukum Ohm</strong> menyatakan bahwa besar arus listrik ($I$) yang mengalir melalui sebuah penghantar berbanding lurus dengan beda potensial ($V$) antara ujung-ujung penghantar tersebut dan berbanding terbalik dengan hambatannya ($R$).
+              </p>
+              <div class="bg-slate-950 p-2 rounded text-center my-2 font-mono text-cyan-400 text-sm">
+                V = I &times; R
+              </div>
+              <p>
+                Faktor yang mempengaruhi nilai hambatan kawat penghantar ($R$) meliputi hambatan jenis bahan ($\rho$), panjang kawat ($l$), dan luas penampang kawat ($A$):
+              </p>
+              <div class="bg-slate-950 p-2 rounded text-center my-2 font-mono text-cyan-400 text-sm">
+                R = &rho; &times; (l / A)
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 3: Hukum Kirchhoff -->
+          <div class="bg-slate-800/40 rounded-xl border border-slate-700 overflow-hidden">
+            <button onclick="toggleAccordion('materi3')" class="w-full p-4 flex justify-between items-center bg-slate-850 hover:bg-slate-800 text-left transition-colors">
+              <span class="font-semibold text-sm text-cyan-300 flex items-center gap-2">
+                <i class="fa-solid fa-diagram-project text-cyan-500"></i> 3. Hukum Kirchhoff
+              </span>
+              <i id="icon-materi3" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+            </button>
+            <div id="content-materi3" class="p-4 border-t border-slate-700 bg-slate-900/50 text-xs text-slate-300 space-y-2 leading-relaxed hidden">
+              <p>
+                <strong>Hukum I Kirchhoff (Hukum Arus):</strong> Jumlah kuat arus listrik yang masuk ke suatu titik percabangan sama dengan jumlah kuat arus yang keluar dari titik percabangan tersebut.
+              </p>
+              <div class="bg-slate-950 p-2 rounded text-center my-2 font-mono text-cyan-400 text-sm">
+                &Sigma; I_masuk = &Sigma; I_keluar
+              </div>
+              <p>
+                <strong>Hukum II Kirchhoff (Hukum Tegangan):</strong> Di dalam suatu rangkaian tertutup (loop), jumlah aljabar gaya gerak listrik (GGL / $E$) dengan penurunan tegangan ($I \times R$) adalah sama dengan nol.
+              </p>
+              <div class="bg-slate-950 p-2 rounded text-center my-2 font-mono text-cyan-400 text-sm">
+                &Sigma; E + &Sigma; (I &times; R) = 0
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Evaluasi Mandiri (10 Soal Pilihan Ganda) -->
+        <div id="tab-evaluasi" class="space-y-4 tab-content hidden">
+          
+          <!-- Halaman Awal Evaluasi -->
+          <div id="eval-intro" class="bg-slate-850 border border-slate-700 p-5 rounded-xl text-center space-y-4">
+            <div class="w-16 h-16 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-full flex items-center justify-center text-2xl mx-auto">
+              <i class="fa-solid fa-file-signature"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">Evaluasi Pemahaman Materi</h3>
+              <p class="text-xs text-slate-400 mt-1">Uji kemampuan diri Anda melalui 10 butir soal pilihan ganda (opsi A hingga E).</p>
+            </div>
+            <div class="text-xs text-slate-300 space-y-1 bg-slate-900/60 p-3 rounded-lg text-left">
+              <div class="flex justify-between border-b border-slate-800 pb-1">
+                <span>Jumlah Soal:</span>
+                <span class="font-semibold text-white">10 Butir</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-800 py-1">
+                <span>Opsi per Soal:</span>
+                <span class="font-semibold text-white">5 Pilihan (A, B, C, D, E)</span>
+              </div>
+              <div class="flex justify-between pt-1">
+                <span>Standar Kelulusan:</span>
+                <span class="font-semibold text-cyan-400">75% (Min. 7 Benar)</span>
+              </div>
+            </div>
+            <button onclick="startQuiz()" class="w-full py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm rounded-xl transition-all duration-300 shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2">
+              Mulai Ujian <i class="fa-solid fa-play"></i>
+            </button>
+          </div>
+
+          <!-- Kuis Berjalan -->
+          <div id="eval-quiz" class="hidden space-y-4">
+            <!-- Progress Bar -->
+            <div class="flex justify-between items-center text-xs text-slate-400">
+              <span>Pertanyaan <strong id="current-question-num" class="text-cyan-400">1</strong> dari 10</span>
+              <span id="quiz-timer" class="text-amber-400 font-mono"><i class="fa-regular fa-clock"></i> 00:00</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div id="quiz-progress" class="bg-cyan-500 h-full transition-all duration-300" style="width: 10%;"></div>
+            </div>
+
+            <!-- Teks Pertanyaan -->
+            <div class="bg-slate-850 p-4 rounded-xl border border-slate-700">
+              <p id="question-text" class="text-sm text-slate-100 font-medium leading-relaxed">
+                Muatan listrik sebesar 360 Coulomb mengalir melalui suatu penghantar selama 2 menit. Besar kuat arus listrik yang mengalir adalah...
+              </p>
+            </div>
+
+            <!-- Opsi Jawaban (A, B, C, D, E) -->
+            <div class="space-y-2" id="options-container">
+              <!-- Akan di-render via Javascript -->
+            </div>
+
+            <!-- Tombol Navigasi Kuis -->
+            <div class="flex justify-between items-center pt-2">
+              <button id="btn-prev-question" onclick="prevQuestion()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg transition-colors flex items-center gap-1.5 opacity-50 cursor-not-allowed" disabled>
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+              </button>
+              <button id="btn-next-question" onclick="nextQuestion()" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5">
+                Lanjut <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hasil Nilai Akhir -->
+          <div id="eval-result" class="hidden bg-slate-850 border border-slate-700 p-6 rounded-xl text-center space-y-4">
+            <div id="result-status-color" class="w-20 h-20 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center text-3xl mx-auto">
+              <i id="result-icon" class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white" id="result-title">Selamat, Anda Lulus!</h3>
+              <p class="text-xs text-slate-400 mt-1" id="result-message">Hasil evaluasi menunjukkan penguasaan materi yang sangat baik.</p>
+            </div>
+
+            <!-- Statistik Skor -->
+            <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto">
+              <div class="p-3 bg-slate-900 rounded-lg border border-slate-800">
+                <span class="block text-[10px] text-slate-400 uppercase">Nilai Anda</span>
+                <strong class="text-2xl text-cyan-400 font-mono" id="score-value">80</strong>
+              </div>
+              <div class="p-3 bg-slate-900 rounded-lg border border-slate-800">
+                <span class="block text-[10px] text-slate-400 uppercase">Benar / Salah</span>
+                <strong class="text-lg text-slate-200" id="correct-wrong-ratio">8 / 2</strong>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="restartQuiz()" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg transition-all">
+                Coba Lagi
+              </button>
+              <button onclick="switchTab('materi')" class="flex-1 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold rounded-lg transition-all">
+                Review Materi
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER IDENTITAS PENULIS -->
+      <div class="p-3 border-t border-slate-800 bg-slate-950/90 text-center text-[11px] text-slate-500 flex justify-between px-5 items-center">
+        <span>© 2026 SMAN 1 Mentaya Hilir Selatan</span>
+        <span class="text-slate-400 flex items-center gap-1">
+          <i class="fa-solid fa-feather-pointed text-cyan-400"></i> Siti Rachmah
+        </span>
+      </div>
+
+    </div>
+
+    <!-- ================= SEPARUH KANAN: SIMULASI 3D / AR (50% Lebar Full) ================= -->
+    <div class="w-full lg:w-1/2 flex flex-col h-full bg-slate-950 relative">
+      
+      <!-- HEADER SUB-BOARD SIMULASI -->
+      <div class="p-3 border-b border-slate-800 bg-slate-900/90 flex justify-between items-center z-10">
+        <span class="text-xs text-slate-300 font-medium flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block animate-ping"></span>
+          Laboratorium Virtual Assemblr 3D / AR
+        </span>
+        <div class="flex gap-1">
+          <span class="px-2 py-0.5 bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 rounded text-[10px]">Embedded AR</span>
+        </div>
+      </div>
+
+      <!-- CONTAINER FULL IFRAME ASSEMBLR -->
+      <div class="flex-1 w-full relative bg-slate-950 flex items-center justify-center">
+        
+        <!-- Iframe Assemblr World -->
+        <iframe 
+          src="https://viewer.assemblrworld.com/Embed/-gg8VSs2vFSlRwcU5cx4" 
+          allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+          allowfullscreen
+          class="absolute top-0 left-0 w-full h-full border-0"
+        ></iframe>
+
+      </div>
+
+      <!-- CONTROL BUTTONS & INFO OVERLAY -->
+      <div class="absolute bottom-4 left-4 right-4 bg-slate-900/80 backdrop-blur-md p-3 rounded-xl border border-slate-700/60 text-xs text-slate-300 flex justify-between items-center pointer-events-auto">
+        <div class="flex items-center gap-2">
+          <div class="p-1.5 bg-cyan-500/10 rounded-lg text-cyan-400">
+            <i class="fa-solid fa-circle-play text-base"></i>
+          </div>
+          <div>
+            <p class="font-semibold text-white text-[11px]">Interaksi 3D/AR</p>
+            <p class="text-[10px] text-slate-400">Gunakan kursor atau sentuhan untuk memutar visualisasi.</p>
+          </div>
+        </div>
+        <button onclick="toggleFullScreenSim()" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] rounded border border-slate-700 flex items-center gap-1 transition-all">
+          <i class="fa-solid fa-expand"></i> Layar Penuh
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // DATA PERTANYAAN KUIS (10 Butir Pilihan Ganda, 5 Opsi, Kunci Jawaban Benar)
+    const quizQuestions = [
+      {
+        question: "Muatan listrik sebesar 360 Coulomb mengalir melalui suatu penghantar kawat selama 2 menit. Besar kuat arus listrik rata-rata yang mengalir pada kawat tersebut adalah...",
+        options: [
+          "0.5 Ampere",
+          "1.5 Ampere",
+          "3.0 Ampere",
+          "6.0 Ampere",
+          "180 Ampere"
+        ],
+        correct: 2 // Opsi C (3.0 Ampere) - 360 / 120 = 3
+      },
+      {
+        question: "Sebuah kawat penghantar memiliki panjang L, luas penampang A, dan hambatan sebesar R. Jika kawat tersebut ditarik secara merata sehingga panjangnya menjadi 2L tanpa mengubah volume totalnya, maka hambatan kawat sekarang menjadi...",
+        options: [
+          "0.5 R",
+          "R",
+          "2 R",
+          "4 R",
+          "8 R"
+        ],
+        correct: 3 // Opsi D (4 R) - Hambatan berbanding lurus dengan L dan berbanding terbalik dengan A. Ketika L dikali 2, A terbagi 2, sehingga R dikali 4.
+      },
+      {
+        question: "Menurut Hukum I Kirchhoff, jika arus masuk percabangan sebesar 12 A bercabang menjadi tiga jalur dengan I1 = 3 A dan I2 = 5 A, maka kuat arus I3 pada jalur ketiga adalah...",
+        options: [
+          "2 Ampere",
+          "4 Ampere",
+          "6 Ampere",
+          "8 Ampere",
+          "10 Ampere"
+        ],
+        correct: 1 // Opsi B (4 Ampere) - 12 - 3 - 5 = 4
+      },
+      {
+        question: "Dua buah hambatan bernilai R1 = 6 ohm dan R2 = 3 ohm dirangkai secara paralel. Jika rangkaian ini dihubungkan dengan sumber tegangan 12 Volt, arus total yang mengalir dari sumber adalah...",
+        options: [
+          "1 Ampere",
+          "2 Ampere",
+          "3 Ampere",
+          "4 Ampere",
+          "6 Ampere"
+        ],
+        correct: 4 // Opsi E (6 Ampere) - Rp = (6*3)/(6+3) = 2 ohm. I = 12 / 2 = 6 A.
+      },
+      {
+        question: "Sebuah lampu bertuliskan 220V, 40W dipasang pada sumber tegangan sebesar 110V. Besar daya sesungguhnya yang dikonsumsi oleh lampu tersebut adalah...",
+        options: [
+          "10 Watt",
+          "20 Watt",
+          "40 Watt",
+          "80 Watt",
+          "160 Watt"
+        ],
+        correct: 0 // Opsi A (10 Watt) - Daya berbanding lurus dengan kuadrat V. V terbagi 2, maka daya terbagi 4 (40 / 4 = 10 W).
+      },
+      {
+        question: "Berikut adalah faktor-faktor yang memengaruhi nilai hambatan suatu kawat penghantar, KECUALI...",
+        options: [
+          "Panjang kawat penghantar",
+          "Hambatan jenis bahan kawat",
+          "Luas penampang lintang kawat",
+          "Beda potensial yang diberikan pada ujung kawat",
+          "Suhu lingkungan di sekitar kawat"
+        ],
+        correct: 3 // Opsi D (Beda potensial tidak mengubah nilai hambatan intrinsik kawat)
+      },
+      {
+        question: "Sebuah alat pemanas air berdaya 500 Watt digunakan selama 2 jam setiap hari. Jika tarif listrik adalah Rp 1.500 per kWh, biaya listrik untuk pengoperasian pemanas tersebut selama 30 hari adalah...",
+        options: [
+          "Rp 15.000",
+          "Rp 30.000",
+          "Rp 45.000",
+          "Rp 60.000",
+          "Rp 90.000"
+        ],
+        correct: 2 // Opsi C (Rp 45.000) - 0.5 kW * 2 jam * 30 hari = 30 kWh. 30 * 1500 = 45000.
+      },
+      {
+        question: "Alat ukur yang dipasang secara paralel dengan komponen sirkuit untuk mengukur beda potensial listrik dinamakan...",
+        options: [
+          "Amperemeter",
+          "Voltmeter",
+          "Ohmmeter",
+          "Galvanometer",
+          "Osiloskop"
+        ],
+        correct: 1 // Opsi B (Voltmeter)
+      },
+      {
+        question: "Pada rangkaian loop tunggal (satu loop), jika arah loop yang kita buat searah dengan arah arus listrik, maka penurunan potensial pada hambatan (I x R) bernilai...",
+        options: [
+          "Positif",
+          "Negatif",
+          "Nol",
+          "Tak Terhingga",
+          "Berfluktuasi"
+        ],
+        correct: 0 // Opsi A (Positif, sesuai aturan standar hukum Kirchoff II)
+      },
+      {
+        question: "Sebuah kawat penghantar memiliki resistivitas (hambatan jenis) sebesar 2 x 10^-8 Ohm.m dengan luas penampang 1 mm^2. Agar diperoleh hambatan sebesar 2 Ohm, panjang kawat tersebut harus bernilai...",
+        options: [
+          "10 meter",
+          "50 meter",
+          "100 meter",
+          "200 meter",
+          "500 meter"
+        ],
+        correct: 2 // Opsi C (100 meter) - R = rho * (L/A) -> L = R * A / rho = 2 * 10^-6 / 2 * 10^-8 = 100
+      }
+    ];
+
+    // State Variables
+    let currentQuestionIdx = 0;
+    let userAnswers = Array(10).fill(null);
+    let quizActive = false;
+    let timerInterval = null;
+    let timerSeconds = 0;
+
+    // Fungsi Pengatur Tab Navigasi
+    function switchTab(tabId) {
+      // Sembunyikan semua tab-content
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+      // Tampilkan tab terpilih
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      // Update styling tombol tab aktif
+      const tabs = ['tujuan', 'materi', 'evaluasi'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`btn-${t}`);
+        if (t === tabId) {
+          btn.className = "flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-300 flex items-center justify-center gap-1.5 bg-cyan-600 text-white shadow-lg shadow-cyan-500/20";
+        } else {
+          btn.className = "flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all duration-300 flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800";
+        }
+      });
+    }
+
+    // Accordion Control untuk Materi
+    function toggleAccordion(materiId) {
+      const content = document.getElementById(`content-${materiId}`);
+      const icon = document.getElementById(`icon-${materiId}`);
+      
+      const isHidden = content.classList.contains('hidden');
+      
+      // Sembunyikan semua accordion terlebih dahulu
+      const contents = ['content-materi1', 'content-materi2', 'content-materi3'];
+      const icons = ['icon-materi1', 'icon-materi2', 'icon-materi3'];
+      
+      contents.forEach(c => document.getElementById(c).classList.add('hidden'));
+      icons.forEach(i => {
+        document.getElementById(i).classList.remove('fa-chevron-up');
+        document.getElementById(i).classList.add('fa-chevron-down');
+      });
+
+      // Buka jika sebelumnya ditutup
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.classList.remove('fa-chevron-down');
+        icon.classList.add('fa-chevron-up');
+      }
+    }
+
+    // Fungsi Mulai Kuis
+    function startQuiz() {
+      document.getElementById('eval-intro').classList.add('hidden');
+      document.getElementById('eval-quiz').classList.remove('hidden');
+      document.getElementById('eval-result').classList.add('hidden');
+      
+      currentQuestionIdx = 0;
+      userAnswers = Array(10).fill(null);
+      quizActive = true;
+      timerSeconds = 0;
+      
+      startTimer();
+      renderQuestion();
+    }
+
+    // Pengatur Waktu Kuis
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const secs = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('quiz-timer').innerHTML = `<i class="fa-regular fa-clock"></i> ${mins}:${secs}`;
+      }, 1000);
+    }
+
+    // Render Pertanyaan Kuis Aktif
+    function renderQuestion() {
+      const q = quizQuestions[currentQuestionIdx];
+      
+      // Set nomor dan teks soal
+      document.getElementById('current-question-num').innerText = currentQuestionIdx + 1;
+      document.getElementById('question-text').innerText = q.question;
+      
+      // Update progress bar
+      const progressPercent = ((currentQuestionIdx + 1) / 10) * 100;
+      document.getElementById('quiz-progress').style.width = `${progressPercent}%`;
+
+      // Render opsi jawaban
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      q.options.forEach((opt, idx) => {
+        const isSelected = userAnswers[currentQuestionIdx] === idx;
+        const optionBtn = document.createElement('button');
+        optionBtn.onclick = () => selectOption(idx);
+        
+        // Dynamic styling berdasarkan pilihan user
+        let btnStyles = "w-full text-left p-3 rounded-lg border text-xs flex items-center gap-3 transition-all duration-200 ";
+        if (isSelected) {
+          btnStyles += "bg-cyan-500/10 border-cyan-500 text-cyan-300 ring-1 ring-cyan-500/30";
+        } else {
+          btnStyles += "bg-slate-800/40 border-slate-700/60 text-slate-300 hover:bg-slate-800/80 hover:border-slate-600";
+        }
+
+        const letterBadgeClass = isSelected 
+          ? "w-6 h-6 shrink-0 bg-cyan-500 text-slate-950 font-bold rounded flex items-center justify-center" 
+          : "w-6 h-6 shrink-0 bg-slate-700 text-slate-300 font-bold rounded flex items-center justify-center";
+
+        optionBtn.className = btnStyles;
+        optionBtn.innerHTML = `
+          <span class="${letterBadgeClass}">${letters[idx]}</span>
+          <span class="flex-1">${opt}</span>
+        `;
+        
+        optionsContainer.appendChild(optionBtn);
+      });
+
+      // Update keadaan tombol navigasi bawah
+      const prevBtn = document.getElementById('btn-prev-question');
+      const nextBtn = document.getElementById('btn-next-question');
+
+      if (currentQuestionIdx === 0) {
+        prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        prevBtn.disabled = true;
+      } else {
+        prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        prevBtn.disabled = false;
+      }
+
+      if (currentQuestionIdx === 9) {
+        nextBtn.innerHTML = `Selesai <i class="fa-solid fa-square-check text-emerald-400"></i>`;
+      } else {
+        nextBtn.innerHTML = `Lanjut <i class="fa-solid fa-arrow-right"></i>`;
+      }
+    }
+
+    // Handle Pemilihan Opsi
+    function selectOption(optIdx) {
+      userAnswers[currentQuestionIdx] = optIdx;
+      renderQuestion();
+    }
+
+    // Tombol Back
+    function prevQuestion() {
+      if (currentQuestionIdx > 0) {
+        currentQuestionIdx--;
+        renderQuestion();
+      }
+    }
+
+    // Tombol Next / Submit
+    function nextQuestion() {
+      if (currentQuestionIdx < 9) {
+        currentQuestionIdx++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // Menyelesaikan Kuis dan Kalkulasi Hasil
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      quizActive = false;
+
+      // Hitung skor
+      let correctCount = 0;
+      quizQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) {
+          correctCount++;
+        }
+      });
+
+      const finalScore = correctCount * 10;
+      const passThreshold = 75;
+      const passed = finalScore >= passThreshold;
+
+      // Update Tampilan Hasil
+      document.getElementById('eval-quiz').classList.add('hidden');
+      document.getElementById('eval-result').classList.remove('hidden');
+
+      document.getElementById('score-value').innerText = finalScore;
+      document.getElementById('correct-wrong-ratio').innerText = `${correctCount} / ${10 - correctCount}`;
+
+      const iconElem = document.getElementById('result-icon');
+      const statusColorBox = document.getElementById('result-status-color');
+      const resultTitle = document.getElementById('result-title');
+      const resultMsg = document.getElementById('result-message');
+
+      if (passed) {
+        iconElem.className = "fa-solid fa-award";
+        statusColorBox.className = "w-20 h-20 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center text-3xl mx-auto";
+        resultTitle.innerText = "Selamat, Anda Kompeten!";
+        resultTitle.className = "text-lg font-bold text-emerald-400";
+        resultMsg.innerText = `Sangat hebat! Anda telah menguasai kompetensi dasar konsep Arus Listrik Fase F.`;
+      } else {
+        iconElem.className = "fa-solid fa-triangle-exclamation";
+        statusColorBox.className = "w-20 h-20 bg-amber-500/10 border border-amber-500/30 text-amber-400 rounded-full flex items-center justify-center text-3xl mx-auto";
+        resultTitle.innerText = "Tingkatkan Pemahaman Anda";
+        resultTitle.className = "text-lg font-bold text-amber-400";
+        resultMsg.innerText = `Skor Anda di bawah Kriteria Ketercapaian Tujuan Pembelajaran (75). Pelajari ulang materi dan coba lagi.`;
+      }
+    }
+
+    // Mengulang Kuis dari Awal
+    function restartQuiz() {
+      document.getElementById('eval-result').classList.add('hidden');
+      startQuiz();
+    }
+
+    // Toggle Iframe Simulasi ke Layar Penuh
+    function toggleFullScreenSim() {
+      const iframe = document.querySelector('iframe');
+      if (iframe.requestFullscreen) {
+        iframe.requestFullscreen();
+      } else if (iframe.webkitRequestFullscreen) { /* Safari */
+        iframe.webkitRequestFullscreen();
+      } else if (iframe.msRequestFullscreen) { /* IE11 */
+        iframe.msRequestFullscreen();
+      }
+    }
+  </script>
+</body>
+</html>
+
+```
